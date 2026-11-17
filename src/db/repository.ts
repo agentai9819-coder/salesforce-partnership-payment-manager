@@ -876,6 +876,9 @@ export class DatabaseRepository {
     const periodOctC2Id = 'bp-2026-10-C2';
     const periodOctId = 'bp-2026-10';
 
+    const periodNovC1Id = 'bp-2026-11-C1';
+    const periodNovId = 'bp-2026-11';
+
     return {
       organizations: [
         {
@@ -1041,6 +1044,24 @@ export class DatabaseRepository {
           endDate: '2026-10-31',
           status: 'OPEN',
           createdAt: '2026-10-01T00:00:00Z',
+        },
+        {
+          id: periodNovC1Id,
+          organizationId: orgId,
+          periodKey: '2026-11-C1',
+          startDate: '2026-11-01',
+          endDate: '2026-11-15',
+          status: 'OPEN',
+          createdAt: '2026-11-01T00:00:00Z',
+        },
+        {
+          id: periodNovId,
+          organizationId: orgId,
+          periodKey: '2026-11',
+          startDate: '2026-11-01',
+          endDate: '2026-11-30',
+          status: 'OPEN',
+          createdAt: '2026-11-01T00:00:00Z',
         },
       ],
       clientBillingPlans: [
@@ -1303,6 +1324,28 @@ export class DatabaseRepository {
           updatedByPartnerId: vivekId,
           createdAt: '2026-10-01T00:00:00Z',
           updatedAt: '2026-10-31T00:00:00Z',
+        },
+        {
+          id: 'cbp-rohit-nov-c1',
+          clientId: 'client-rohit',
+          billingPeriodId: periodNovC1Id,
+          grossBillingAmount: '55000.00',
+          notes: 'Rohit Cycle 1 (Nov 1-15) billing - ₹55,000 received by Vivek, ₹15,000 broker expense',
+          createdByPartnerId: vivekId,
+          updatedByPartnerId: vivekId,
+          createdAt: '2026-11-01T00:00:00Z',
+          updatedAt: '2026-11-15T00:00:00Z',
+        },
+        {
+          id: 'cbp-rohit-nov',
+          clientId: 'client-rohit',
+          billingPeriodId: periodNovId,
+          grossBillingAmount: '55000.00',
+          notes: 'Rohit November Full Month billing - ₹55,000 received by Vivek, ₹15,000 broker expense',
+          createdByPartnerId: vivekId,
+          updatedByPartnerId: vivekId,
+          createdAt: '2026-11-01T00:00:00Z',
+          updatedAt: '2026-11-15T00:00:00Z',
         },
         {
           id: 'cbp-sai-oct-c1',
@@ -1751,6 +1794,35 @@ export class DatabaseRepository {
           createdAt: '2026-10-31T12:00:00Z',
           updatedAt: '2026-10-31T12:00:00Z',
         },
+        // Rohit November 1-15 (Received by Vivek)
+        {
+          id: 'pay-nov-rohit-c1',
+          billingPlanId: 'cbp-rohit-nov-c1',
+          collectedByPartnerId: vivekId,
+          paymentDate: '2026-11-15',
+          amountReceived: '55000.00',
+          paymentReference: 'ROHIT-NOV-C1',
+          status: 'CONFIRMED',
+          notes: 'Nov 1-15 payment ₹55,000 received in Vivek account (₹15,000 broker paid by Vivek, ₹40,000 net in Vivek account; 50/50 split: Anurag ₹20,000, Vivek ₹20,000)',
+          idempotencyKey: 'idem-rohit-nov-c1',
+          createdByPartnerId: vivekId,
+          createdAt: '2026-11-15T12:00:00Z',
+          updatedAt: '2026-11-15T12:00:00Z',
+        },
+        {
+          id: 'pay-nov-rohit-full1',
+          billingPlanId: 'cbp-rohit-nov',
+          collectedByPartnerId: vivekId,
+          paymentDate: '2026-11-15',
+          amountReceived: '55000.00',
+          paymentReference: 'ROHIT-NOV-FULL1',
+          status: 'CONFIRMED',
+          notes: 'Nov 1-15 payment ₹55,000 received in Vivek account (₹15,000 broker paid by Vivek, ₹40,000 net in Vivek account; 50/50 split: Anurag ₹20,000, Vivek ₹20,000)',
+          idempotencyKey: 'idem-rohit-nov-full1',
+          createdByPartnerId: vivekId,
+          createdAt: '2026-11-15T12:00:00Z',
+          updatedAt: '2026-11-15T12:00:00Z',
+        },
         // Sai October 1-15 (Received by Anurag)
         {
           id: 'pay-oct-sai-c1',
@@ -1990,6 +2062,23 @@ export class DatabaseRepository {
           notes: 'Resource expense for Rohit (October Full Month) - ₹15,000 paid by Vivek',
           createdAt: '2026-10-01T00:00:00Z',
         },
+        // Rohit November Obligations (₹15,000 Broker fee paid by Vivek)
+        {
+          id: 'eo-rohit-nov-c1',
+          billingPlanId: 'cbp-rohit-nov-c1',
+          externalPartyId: 'ep-broker-rohit',
+          expectedAmount: '15000.00',
+          notes: 'Broker expense for Rohit (Nov Cycle 1) - ₹15,000 paid by Vivek',
+          createdAt: '2026-11-01T00:00:00Z',
+        },
+        {
+          id: 'eo-rohit-nov',
+          billingPlanId: 'cbp-rohit-nov',
+          externalPartyId: 'ep-broker-rohit',
+          expectedAmount: '15000.00',
+          notes: 'Broker expense for Rohit (November Full Month) - ₹15,000 paid by Vivek',
+          createdAt: '2026-11-01T00:00:00Z',
+        },
         // Ganesh October Obligations (₹20,000 Monika Resource paid by Anurag)
         {
           id: 'eo-ganesh-oct-c1',
@@ -2193,6 +2282,35 @@ export class DatabaseRepository {
           createdByPartnerId: vivekId,
           createdAt: '2026-10-31T12:30:00Z',
           updatedAt: '2026-10-31T12:30:00Z',
+        },
+        // Rohit November Cycle 1 Resource Disbursement (Paid by Vivek)
+        {
+          id: 'ed-nov-rohit-c1',
+          obligationId: 'eo-rohit-nov-c1',
+          billingPeriodId: periodNovC1Id,
+          externalPartyId: 'ep-broker-rohit',
+          disbursedByPartnerId: vivekId,
+          amountPaid: '15000.00',
+          disbursementDate: '2026-11-15',
+          status: 'CONFIRMED',
+          notes: '₹15,000 disbursed to broker by Vivek for Rohit account (Nov Cycle 1)',
+          createdByPartnerId: vivekId,
+          createdAt: '2026-11-15T12:30:00Z',
+          updatedAt: '2026-11-15T12:30:00Z',
+        },
+        {
+          id: 'ed-nov-rohit-full1',
+          obligationId: 'eo-rohit-nov',
+          billingPeriodId: periodNovId,
+          externalPartyId: 'ep-broker-rohit',
+          disbursedByPartnerId: vivekId,
+          amountPaid: '15000.00',
+          disbursementDate: '2026-11-15',
+          status: 'CONFIRMED',
+          notes: '₹15,000 disbursed to broker by Vivek for Rohit account (November Part 1)',
+          createdByPartnerId: vivekId,
+          createdAt: '2026-11-15T12:30:00Z',
+          updatedAt: '2026-11-15T12:30:00Z',
         },
         // Ganesh October Cycle 1 Resource Disbursement (Paid by Anurag)
         {
