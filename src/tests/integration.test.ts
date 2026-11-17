@@ -650,10 +650,10 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
     });
 
     expect(vivekHoldsForAnurag).toBe(93000); // Rohit C1 ₹10k + Sai Aug ₹10k + Rohit C2 ₹10k + Satish Oct C1 ₹3k + Rohit Oct C1 ₹20k + Rohit Oct C2 ₹20k + Rohit Nov C1 ₹20k
-    expect(anuragHoldsForVivek).toBe(85000); // Eshwar Aug ₹7.5k + Sai Sep C1 ₹12.5k + Eshwar Sep ₹7.5k + Ganesh Sep ₹10k + Sai Sep C2 ₹12.5k + Sai Oct C1 ₹12.5k + Ganesh Oct C1 ₹5k + Sai Oct C2 ₹12.5k + Ganesh Oct C2 ₹5k
+    expect(anuragHoldsForVivek).toBe(97500); // Eshwar Aug ₹7.5k + Sai Sep C1 ₹12.5k + Eshwar Sep ₹7.5k + Ganesh Sep ₹10k + Sai Sep C2 ₹12.5k + Sai Oct C1 ₹12.5k + Ganesh Oct C1 ₹5k + Sai Oct C2 ₹12.5k + Ganesh Oct C2 ₹5k + Sai Nov C1 ₹12.5k
 
-    const operationalDiff = vivekHoldsForAnurag - anuragHoldsForVivek; // +8000 (Vivek owes Anurag ₹8,000 operational)
-    expect(operationalDiff).toBe(8000);
+    const operationalDiff = vivekHoldsForAnurag - anuragHoldsForVivek; // -4500 (Anurag holds ₹4,500 more of Vivek)
+    expect(operationalDiff).toBe(-4500);
 
     const allAdjustments = db.getBusinessAdjustments('OVERALL').filter((a) => a.status === 'APPLIED');
     let netAdjustmentToVivek = 0;
@@ -667,7 +667,7 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
     });
     expect(netAdjustmentToVivek).toBe(5500); // Old debt ₹500 + Vivek cash transfer ₹5,000
 
-    const finalTransfer = operationalDiff - netAdjustmentToVivek; // 8000 - 5500 = +2500 (Vivek pays Anurag ₹2,500)
-    expect(finalTransfer).toBe(2500);
+    const finalTransfer = operationalDiff - netAdjustmentToVivek; // -4500 - 5500 = -10000 (Anurag pays Vivek ₹10,000)
+    expect(finalTransfer).toBe(-10000);
   });
 });

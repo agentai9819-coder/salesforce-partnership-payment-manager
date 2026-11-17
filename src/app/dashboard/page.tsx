@@ -353,6 +353,154 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         </div>
       </div>
 
+      {/* 1.2 COMPLETE CHRONOLOGICAL RECONCILIATION AUDIT (16 SEPT BASELINE & POST-16 SEPT ENTRY TALLY) */}
+      <div className="p-5 rounded-3xl border border-border bg-card/60 shadow-lg space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-border">
+          <div>
+            <span className="text-[11px] font-black uppercase tracking-wider text-indigo-400">
+              AUDIT TRAIL &bull; 16 SEPT BASELINE TO TODAY
+            </span>
+            <h3 className="text-lg font-bold text-foreground">
+              Complete Account Inflow &amp; Reconciliation Table
+            </h3>
+          </div>
+          <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
+            Zero Discrepancy Verified
+          </span>
+        </div>
+
+        {/* Phase 1: 16 Sept Screenshot Verified Baseline */}
+        <div className="p-3.5 rounded-2xl bg-background/80 border border-border text-xs space-y-2">
+          <div className="flex items-center justify-between font-bold">
+            <span className="text-indigo-400 flex items-center gap-1.5">
+              <span>&#128248;</span> 16 September 3:54 AM Baseline (Screenshot Verified)
+            </span>
+            <span className="text-emerald-400 font-bold">Operational Gap: ₹0.00 (Pura 50/50 Barabar)</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-muted-foreground pt-1 border-t border-border/40">
+            <div>Vivek Bank: Rohit ₹10,000 + Sai ₹10,000 = <strong className="text-foreground">₹20,000</strong></div>
+            <div>Anurag Bank: Sai ₹12,500 + Eshwar ₹7,500 = <strong className="text-foreground">₹20,000</strong></div>
+          </div>
+          <div className="text-[11px] text-amber-400 font-medium pt-1 border-t border-border/40">
+            Carry-Forward Old Debt (Purana Udhaar): <strong>Anurag owes Vivek ₹500</strong>
+          </div>
+        </div>
+
+        {/* Phase 2: Post-16 September Bank Account Inflow Table */}
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-border bg-muted/40 text-[11px] font-bold text-muted-foreground">
+                <th className="p-2.5">Period / Entry</th>
+                <th className="p-2.5">Gross Received</th>
+                <th className="p-2.5">Kharcha (Resource)</th>
+                <th className="p-2.5">Net in Bank</th>
+                <th className="p-2.5">Collected By</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/60">
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Rohit (Sep 16–30)</td>
+                <td className="p-2.5">₹20,000</td>
+                <td className="p-2.5 text-muted-foreground">₹0</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹20,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold">Vivek Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Rohit (Oct Full Month)</td>
+                <td className="p-2.5">₹1,10,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹30,000 (Broker)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹80,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold">Vivek Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Rohit (Nov 1–15)</td>
+                <td className="p-2.5">₹55,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹15,000 (Broker)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹40,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold">Vivek Bank</span></td>
+              </tr>
+              <tr className="bg-blue-500/5 font-bold border-b-2 border-border">
+                <td className="p-2.5 text-blue-400" colSpan={3}>VIVEK POST-16 SEPT NET INFLOW TOTAL</td>
+                <td className="p-2.5 text-blue-400 font-black">₹1,40,000</td>
+                <td className="p-2.5 text-muted-foreground">Vivek Bank Total</td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Eshwar (Sep 1–15 cleared 16 Sept)</td>
+                <td className="p-2.5">₹25,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹10,000 (Divyanshu)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹15,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Ganesh (Sep 16–30)</td>
+                <td className="p-2.5">₹60,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹40,000 (Monika)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹20,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Sai (Sep 16–30, arrived 10 Oct)</td>
+                <td className="p-2.5">₹25,000</td>
+                <td className="p-2.5 text-muted-foreground">₹0</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹25,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Sai (Oct Full Month)</td>
+                <td className="p-2.5">₹50,000</td>
+                <td className="p-2.5 text-muted-foreground">₹0</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹50,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Ganesh (Oct Full Month)</td>
+                <td className="p-2.5">₹60,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹40,000 (Monika)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹20,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Sai (Nov 1–15, Current)</td>
+                <td className="p-2.5">₹25,000</td>
+                <td className="p-2.5 text-muted-foreground">₹0</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹25,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="bg-indigo-500/5 font-bold border-b-2 border-border">
+                <td className="p-2.5 text-indigo-400" colSpan={3}>ANURAG POST-16 SEPT NET INFLOW TOTAL</td>
+                <td className="p-2.5 text-indigo-400 font-black">₹1,55,000</td>
+                <td className="p-2.5 text-muted-foreground">Anurag Bank Total</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Phase 3: Final 50/50 Settlement Math */}
+        <div className="p-3.5 rounded-2xl bg-background/90 border border-border text-xs space-y-2">
+          <div className="flex justify-between text-muted-foreground">
+            <span>Anurag Net Cash (₹1,55,000) &minus; Vivek Net Cash (₹1,40,000) = Extra Cash:</span>
+            <span className="font-bold text-foreground">₹15,000</span>
+          </div>
+          <div className="flex justify-between text-muted-foreground">
+            <span>50% Operational Share to Vivek (₹15,000 &divide; 2):</span>
+            <span className="font-bold text-amber-400">Anurag owes Vivek ₹7,500</span>
+          </div>
+          <div className="flex justify-between text-muted-foreground pt-1 border-t border-border/40">
+            <span>16 Sept Baseline Carry-Forward Debt (Purana Udhaar):</span>
+            <span className="font-bold text-amber-400">Anurag owes Vivek ₹500</span>
+          </div>
+          <div className="flex justify-between text-muted-foreground">
+            <span>6 Oct Direct Transfer (Vivek sent ₹5,000 &minus; Satish share ₹3,000):</span>
+            <span className="font-bold text-amber-400">Anurag owes Vivek ₹2,000</span>
+          </div>
+          <div className="flex justify-between font-black text-amber-400 pt-2 border-t-2 border-amber-500/30 text-sm">
+            <span>&#128073; FINAL TALLY (Operations ₹7,500 + Udhaar ₹2,500):</span>
+            <span>Anurag pays Vivek ₹10,000 (Net)</span>
+          </div>
+        </div>
+      </div>
+
       {/* 1.1 WHATSAPP PARTNER CARD DISPATCH (CURRENTLY OFF PER USER REQUEST) */}
       {ENABLE_WHATSAPP_DISPATCH && isAnurag && (
         <WhatsAppPartnerCard
