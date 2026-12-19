@@ -82,8 +82,8 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
     expect(saiPlan.grossBillingAmount).toBe('25000.00');
   });
 
-  // G. Current September actual received: Rohit ₹20k + Sai ₹25k + Eshwar ₹25k (Cycle 1) = ₹70k, Cycle 2 = ₹105k (Ganesh ₹60k + Rohit ₹20k + Sai ₹25k).
-  it('G. Current September actual received: Rohit ₹20k + Sai ₹25k + Eshwar ₹25k (Cycle 1) = ₹70k, Cycle 2 = ₹105k (Ganesh ₹60k + Rohit ₹20k + Sai ₹25k)', () => {
+  // G. Current September actual received: Rohit ₹20k + Sai ₹25k (Cycle 1) = ₹45k (Option B audit), Cycle 2 = ₹105k (Ganesh ₹60k + Rohit ₹20k + Sai ₹25k).
+  it('G. Current September actual received: Rohit ₹20k + Sai ₹25k (Cycle 1) = ₹45k, Cycle 2 = ₹105k (Ganesh ₹60k + Rohit ₹20k + Sai ₹25k)', () => {
     const periodSepC1 = db.getBillingPeriodByKey(orgId, '2026-09-C1')!;
     const periodSepC2 = db.getBillingPeriodByKey(orgId, '2026-09-C2')!;
 
@@ -97,12 +97,12 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
       .filter((p) => p.status === 'CONFIRMED')
       .reduce((sum, p) => sum + Number(p.amountReceived), 0);
 
-    expect(c1Confirmed).toBe(70000);
+    expect(c1Confirmed).toBe(45000);
     expect(c2Confirmed).toBe(105000);
   });
 
-  // H. Eshwar monthly billing: August = ₹50,000, September = ₹25,000 (Cycle 2 on hold).
-  it('H. Eshwar monthly billing: August = ₹50,000, September = ₹25,000 (Cycle 2 on hold)', () => {
+  // H. Eshwar monthly billing: August = ₹50,000, September = ₹0 (removed per Option B audit; support on hold).
+  it('H. Eshwar monthly billing: August = ₹50,000, September = ₹0 (Option B audit)', () => {
     const periodAug = db.getBillingPeriodByKey(orgId, '2026-08')!;
     const eshwarPlanAug = db.getBillingPlans(periodAug.id).find((p) => p.clientId === 'client-eshwar')!;
     expect(eshwarPlanAug).toBeDefined();
@@ -111,7 +111,7 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
     const periodSep = db.getBillingPeriodByKey(orgId, '2026-09')!;
     const eshwarPlanSep = db.getBillingPlans(periodSep.id).find((p) => p.clientId === 'client-eshwar')!;
     expect(eshwarPlanSep).toBeDefined();
-    expect(eshwarPlanSep.grossBillingAmount).toBe('25000.00');
+    expect(eshwarPlanSep.grossBillingAmount).toBe('0.00');
   });
 
   // I. Eshwar Cycle 1 = ₹25,000 received, ₹10,000 external, ₹15,000 net, ₹7,500 each.
@@ -209,7 +209,7 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
 
   // M. Expected payment does not increase cash.
   it('M. Expected payment does not increase cash', () => {
-    const testPeriod = db.ensureBillingPeriod(orgId, '2026-11-C2');
+    const testPeriod = db.ensureBillingPeriod(orgId, '2027-05-C1');
     const plan = db.setBillingPlan('client-eshwar', testPeriod.id, '25000.00', anuragId);
 
     const payments = db.getPaymentsForPeriod(testPeriod.id);
@@ -578,27 +578,22 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
     expect(allMatching.length).toBe(1);
   });
 
-  // Z. Eshwar September Cycle 1 payment (₹25k) + Divyanshu (₹10k) + Support On Hold + Dynamic settlement = ₹8,000
-  it('Z. Eshwar September Cycle 1 payment, Divyanshu dev cost, support on hold, and dynamic ₹8,000 settlement', () => {
+  // Z. Option B audit (ESHWAR-SEP-C1 removed) + Full November (C1 & C2) -> Anurag pays Vivek ₹5,000
+  it('Z. Option B audit (2 Eshwar payments only) and full November settlement = Anurag pays Vivek ₹5,000', () => {
     const periodSepC1 = db.getBillingPeriodByKey(orgId, '2026-09-C1')!;
     const eshwarClient = db.getClients(orgId).find((c) => c.id === 'client-eshwar')!;
     expect(eshwarClient.status).toBe('ON_HOLD');
 
-    // Cycle 1 payment for Eshwar
+    // Eshwar Sep Cycle 1 payment and Divyanshu disbursement removed per Option B audit
     const eshwarPaymentC1 = db
       .getPaymentsForPeriod(periodSepC1.id)
-      .find((p) => p.billingPlanId === 'cbp-eshwar-sep-c1')!;
-    expect(eshwarPaymentC1).toBeDefined();
-    expect(eshwarPaymentC1.amountReceived).toBe('25000.00');
-    expect(eshwarPaymentC1.collectedByPartnerId).toBe(anuragId);
+      .find((p) => p.billingPlanId === 'cbp-eshwar-sep-c1');
+    expect(eshwarPaymentC1).toBeUndefined();
 
-    // Divyanshu disbursement in Cycle 1
     const divyanshuDisbC1 = db
       .getExternalDisbursements(periodSepC1.id)
-      .find((d) => d.id === 'ed-sep-eshwar-c1')!;
-    expect(divyanshuDisbC1).toBeDefined();
-    expect(divyanshuDisbC1.amountPaid).toBe('10000.00');
-    expect(divyanshuDisbC1.disbursedByPartnerId).toBe(anuragId);
+      .find((d) => d.id === 'ed-sep-eshwar-c1');
+    expect(divyanshuDisbC1).toBeUndefined();
 
     // Cycle 2 billing is paused / on hold
     const periodSepC2 = db.getBillingPeriodByKey(orgId, '2026-09-C2')!;
@@ -649,11 +644,11 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
       }
     });
 
-    expect(vivekHoldsForAnurag).toBe(93000); // Rohit C1 ₹10k + Sai Aug ₹10k + Rohit C2 ₹10k + Satish Oct C1 ₹3k + Rohit Oct C1 ₹20k + Rohit Oct C2 ₹20k + Rohit Nov C1 ₹20k
-    expect(anuragHoldsForVivek).toBe(97500); // Eshwar Aug ₹7.5k + Sai Sep C1 ₹12.5k + Eshwar Sep ₹7.5k + Ganesh Sep ₹10k + Sai Sep C2 ₹12.5k + Sai Oct C1 ₹12.5k + Ganesh Oct C1 ₹5k + Sai Oct C2 ₹12.5k + Ganesh Oct C2 ₹5k + Sai Nov C1 ₹12.5k
+    expect(vivekHoldsForAnurag).toBe(113000); // Sai Aug ₹10k + Rohit Sep C1/C2 ₹20k + Satish Oct ₹3k + Rohit Oct C1/C2 ₹40k + Rohit Nov C1/C2 ₹40k
+    expect(anuragHoldsForVivek).toBe(112500); // Eshwar Aug ₹7.5k + Sai Sep C1/C2 ₹25k + Ganesh Sep ₹10k + Sai Oct C1/C2 ₹25k + Ganesh Oct C1/C2 ₹10k + Sai Nov C1/C2 ₹25k + Ganesh Nov C1/C2 ₹10k
 
-    const operationalDiff = vivekHoldsForAnurag - anuragHoldsForVivek; // -4500 (Anurag holds ₹4,500 more of Vivek)
-    expect(operationalDiff).toBe(-4500);
+    const operationalDiff = vivekHoldsForAnurag - anuragHoldsForVivek; // +500 (Vivek owes Anurag ₹500 operational)
+    expect(operationalDiff).toBe(500);
 
     const allAdjustments = db.getBusinessAdjustments('OVERALL').filter((a) => a.status === 'APPLIED');
     let netAdjustmentToVivek = 0;
@@ -667,7 +662,7 @@ describe('Salesforce Partnership Payment Manager — Final Business Verification
     });
     expect(netAdjustmentToVivek).toBe(5500); // Old debt ₹500 + Vivek cash transfer ₹5,000
 
-    const finalTransfer = operationalDiff - netAdjustmentToVivek; // -4500 - 5500 = -10000 (Anurag pays Vivek ₹10,000)
-    expect(finalTransfer).toBe(-10000);
+    const finalTransfer = operationalDiff - netAdjustmentToVivek; // 500 - 5500 = -5000 (Anurag pays Vivek ₹5,000)
+    expect(finalTransfer).toBe(-5000);
   });
 });

@@ -31,8 +31,8 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const { partner: currentPartner, organizationId } = await requireAuthenticatedPartner();
   const isAnurag = currentPartner?.partnerCode === 'ANURAG';
 
-  // Default to Cycle 2 of October 2026 (Current active cycle)
-  const currentPeriodKey = searchParams?.period || '2026-10-C2';
+  // Default to Cycle 2 of November 2026 (Current active cycle)
+  const currentPeriodKey = searchParams?.period || '2026-11-C2';
   const activePeriod = db.ensureBillingPeriod(organizationId, currentPeriodKey);
 
   const partners = db.getPartners(organizationId);
@@ -50,7 +50,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   // Period Tabs
   const periodTabs = [
-    { key: '2026-10-C2', label: 'Oct 16 – 31 (Current)' },
+    { key: '2026-11-C2', label: 'Nov 16 – 30 (Current)' },
+    { key: '2026-11-C1', label: 'Nov 1 – 15' },
+    { key: '2026-11', label: 'November Full Month' },
+    { key: '2026-10-C2', label: 'Oct 16 – 31' },
     { key: '2026-10-C1', label: 'Oct 1 – 15' },
     { key: '2026-10', label: 'October Full Month' },
     { key: '2026-09-C2', label: 'Sep 16 – 30' },
@@ -414,23 +417,16 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                 <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold">Vivek Bank</span></td>
               </tr>
               <tr className="hover:bg-muted/20">
-                <td className="p-2.5 font-medium">Rohit (Nov 1–15)</td>
-                <td className="p-2.5">₹55,000</td>
-                <td className="p-2.5 text-rose-400">&minus;₹15,000 (Broker)</td>
-                <td className="p-2.5 font-bold text-emerald-400">₹40,000</td>
+                <td className="p-2.5 font-medium">Rohit (Nov Full Month)</td>
+                <td className="p-2.5">₹1,10,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹30,000 (Broker)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹80,000</td>
                 <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-bold">Vivek Bank</span></td>
               </tr>
               <tr className="bg-blue-500/5 font-bold border-b-2 border-border">
                 <td className="p-2.5 text-blue-400" colSpan={3}>VIVEK POST-16 SEPT NET INFLOW TOTAL</td>
-                <td className="p-2.5 text-blue-400 font-black">₹1,40,000</td>
+                <td className="p-2.5 text-blue-400 font-black">₹1,80,000</td>
                 <td className="p-2.5 text-muted-foreground">Vivek Bank Total</td>
-              </tr>
-              <tr className="hover:bg-muted/20">
-                <td className="p-2.5 font-medium">Eshwar (Sep 1–15 cleared 16 Sept)</td>
-                <td className="p-2.5">₹25,000</td>
-                <td className="p-2.5 text-rose-400">&minus;₹10,000 (Divyanshu)</td>
-                <td className="p-2.5 font-bold text-emerald-400">₹15,000</td>
-                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
               </tr>
               <tr className="hover:bg-muted/20">
                 <td className="p-2.5 font-medium">Ganesh (Sep 16–30)</td>
@@ -461,15 +457,22 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                 <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
               </tr>
               <tr className="hover:bg-muted/20">
-                <td className="p-2.5 font-medium">Sai (Nov 1–15, Current)</td>
-                <td className="p-2.5">₹25,000</td>
+                <td className="p-2.5 font-medium">Sai (Nov Full Month)</td>
+                <td className="p-2.5">₹50,000</td>
                 <td className="p-2.5 text-muted-foreground">₹0</td>
-                <td className="p-2.5 font-bold text-emerald-400">₹25,000</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹50,000</td>
+                <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
+              </tr>
+              <tr className="hover:bg-muted/20">
+                <td className="p-2.5 font-medium">Ganesh (Nov Full Month)</td>
+                <td className="p-2.5">₹60,000</td>
+                <td className="p-2.5 text-rose-400">&minus;₹40,000 (Monika)</td>
+                <td className="p-2.5 font-bold text-emerald-400">₹20,000</td>
                 <td className="p-2.5"><span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold">Anurag Bank</span></td>
               </tr>
               <tr className="bg-indigo-500/5 font-bold border-b-2 border-border">
                 <td className="p-2.5 text-indigo-400" colSpan={3}>ANURAG POST-16 SEPT NET INFLOW TOTAL</td>
-                <td className="p-2.5 text-indigo-400 font-black">₹1,55,000</td>
+                <td className="p-2.5 text-indigo-400 font-black">₹1,85,000</td>
                 <td className="p-2.5 text-muted-foreground">Anurag Bank Total</td>
               </tr>
             </tbody>
@@ -479,12 +482,12 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {/* Phase 3: Final 50/50 Settlement Math */}
         <div className="p-3.5 rounded-2xl bg-background/90 border border-border text-xs space-y-2">
           <div className="flex justify-between text-muted-foreground">
-            <span>Anurag Net Cash (₹1,55,000) &minus; Vivek Net Cash (₹1,40,000) = Extra Cash:</span>
-            <span className="font-bold text-foreground">₹15,000</span>
+            <span>Anurag Net Cash (₹1,85,000) &minus; Vivek Net Cash (₹1,80,000) = Extra Cash:</span>
+            <span className="font-bold text-foreground">₹5,000</span>
           </div>
           <div className="flex justify-between text-muted-foreground">
-            <span>50% Operational Share to Vivek (₹15,000 &divide; 2):</span>
-            <span className="font-bold text-amber-400">Anurag owes Vivek ₹7,500</span>
+            <span>50% Operational Share to Vivek (₹5,000 &divide; 2):</span>
+            <span className="font-bold text-amber-400">Anurag owes Vivek ₹2,500</span>
           </div>
           <div className="flex justify-between text-muted-foreground pt-1 border-t border-border/40">
             <span>16 Sept Baseline Carry-Forward Debt (Purana Udhaar):</span>
@@ -495,8 +498,8 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             <span className="font-bold text-amber-400">Anurag owes Vivek ₹2,000</span>
           </div>
           <div className="flex justify-between font-black text-amber-400 pt-2 border-t-2 border-amber-500/30 text-sm">
-            <span>&#128073; FINAL TALLY (Operations ₹7,500 + Udhaar ₹2,500):</span>
-            <span>Anurag pays Vivek ₹10,000 (Net)</span>
+            <span>&#128073; FINAL TALLY (Operations ₹2,500 + Udhaar ₹2,500):</span>
+            <span>Anurag pays Vivek ₹5,000 (Net)</span>
           </div>
         </div>
       </div>
